@@ -1,0 +1,106 @@
+{
+  "mobile": {
+    "lighthouseVersion": "13.9.0",
+    "fetchTime": "2026-12-18T10:48:42.773Z",
+    "finalDisplayedUrl": "http://127.0.0.1:3036/",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "throttlingMethod": "simulate",
+    "screenEmulation": {
+      "mobile": true,
+      "width": 412,
+      "height": 823,
+      "deviceScaleFactor": 1.75,
+      "disabled": false
+    },
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": {
+        "value": 1069.502,
+        "unit": "millisecond",
+        "display": "1.1 s"
+      },
+      "largest-contentful-paint": {
+        "value": 1669.502,
+        "unit": "millisecond",
+        "display": "1.7 s"
+      },
+      "speed-index": {
+        "value": 1912.4693081007022,
+        "unit": "millisecond",
+        "display": "1.9 s"
+      },
+      "total-blocking-time": {
+        "value": 49.749000000000024,
+        "unit": "millisecond",
+        "display": "50 ms"
+      },
+      "cumulative-layout-shift": {
+        "value": 0,
+        "unit": "unitless",
+        "display": "0"
+      },
+      "total-byte-weight": {
+        "value": 478577,
+        "unit": "byte",
+        "display": "Total size was 467 KiB"
+      }
+    }
+  },
+  "desktop": {
+    "lighthouseVersion": "13.9.0",
+    "fetchTime": "2026-12-18T10:48:49.714Z",
+    "finalDisplayedUrl": "http://127.0.0.1:3036/",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "throttlingMethod": "simulate",
+    "screenEmulation": {
+      "mobile": false,
+      "width": 1350,
+      "height": 940,
+      "deviceScaleFactor": 1,
+      "disabled": false
+    },
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": {
+        "value": 291.7565,
+        "unit": "millisecond",
+        "display": "0.3 s"
+      },
+      "largest-contentful-paint": {
+        "value": 631.7565,
+        "unit": "millisecond",
+        "display": "0.6 s"
+      },
+      "speed-index": {
+        "value": 378.5680606585707,
+        "unit": "millisecond",
+        "display": "0.4 s"
+      },
+      "total-blocking-time": {
+        "value": 0,
+        "unit": "millisecond",
+        "display": "0 ms"
+      },
+      "cumulative-layout-shift": {
+        "value": 0.000001202477300219096,
+        "unit": "unitless",
+        "display": "0"
+      },
+      "total-byte-weight": {
+        "value": 844250,
+        "unit": "byte",
+        "display": "Total size was 824 KiB"
+      }
+    }
+  }
+}

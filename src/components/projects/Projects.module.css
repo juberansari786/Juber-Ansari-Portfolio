@@ -1,0 +1,322 @@
+.heading,
+.controls,
+.gallery figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem 2rem;
+}
+.heading { margin-bottom: clamp(1.5rem, 4vw, 3.5rem); }
+.jump, .demo, .read {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  font-weight: 550;
+  font-size: .9375rem;
+  line-height: 1.35;
+  min-height: 3rem;
+}
+.jump svg { color: var(--red); }
+.jump:hover { color: var(--red); }
+
+/* The accent illuminates the product. Keep the reading surface dark even for a white accent. */
+.feature {
+  --light: color-mix(in srgb, var(--accent) 50%, white);
+  display: grid;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  border-radius: var(--radius);
+  background:
+    radial-gradient(ellipse 86% 58% at 62% 12%, color-mix(in srgb, var(--accent) 62%, transparent), transparent 100%),
+    color-mix(in srgb, var(--accent) 15%, var(--black));
+}
+.feature + .feature { margin-top: var(--gap); }
+.stage {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  max-width: 48rem;
+  aspect-ratio: 1.4;
+  margin-inline: auto;
+  perspective: 85rem;
+}
+.monitor, .phone, .poster {
+  position: absolute;
+  transition: transform var(--slow) var(--ease);
+}
+.poster {
+  inset: 8% 6%;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.monitor {
+  top: 11%;
+  left: 5%;
+  width: 83%;
+  aspect-ratio: 1.69;
+  background: #0a0b0c;
+  border: .2cqw solid #97a4a5;
+  outline: .16cqw solid #222d2d;
+  border-radius: 2.2cqw;
+  box-shadow: .6cqw 1cqw 0 #030505, 1cqw 3.25cqw 4cqw #0006;
+  transform: rotateY(-8deg) rotateZ(-3deg);
+}
+.monitor .cover {
+  padding: 1.15cqw;
+  border-radius: 2cqw;
+}
+.monitor::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: -6%;
+  width: 112%;
+  height: 2.6cqw;
+  border-radius: 0 0 4% 4% / 0 0 100% 100%;
+  background:
+    linear-gradient(#fff4 0%, #0001 32%, #0009 92%),
+    linear-gradient(90deg, #3e4041, #bcc5c5 3%, #8a9696 25%, #b8c3c3 43%, #56605f 44%, #27302f 56%, #a6b1b2 57%, #747e7f 94%, #c5d0d0 97%, #343939);
+}
+.phone {
+  width: 18%;
+  right: 5%;
+  bottom: 7%;
+  overflow: hidden;
+  border: .8cqw solid #0c0d0e;
+  outline: .24cqw solid #aab5b4;
+  border-radius: 2.5cqw;
+  background: #0c0d0e;
+  box-shadow: -.5cqw .3cqw 0 #47504e, -1.25cqw 2cqw 3cqw #0007;
+  transform: rotateY(-6deg) rotateZ(4deg);
+}
+.phone img { width: 100%; }
+.summary {
+  min-width: 0;
+  padding: .25rem clamp(1.25rem, 4vw, 4rem) clamp(1.5rem, 5vw, 4.5rem);
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.summary h3 { font-size: clamp(2.125rem, 4.4vw, 4.75rem); }
+.stack {
+  margin-top: .75rem;
+  font: .8125rem/1.8 var(--mono);
+  color: var(--light);
+}
+.lead {
+  max-width: 52ch;
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  color: #ffffffd9;
+  margin-top: 1.375rem;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  margin-top: 2rem;
+}
+.read {
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--bg);
+  padding: .875rem 1.25rem;
+  gap: .875rem;
+}
+.read svg, .demo svg, .arrow { transition: transform .35s var(--ease); }
+.read:hover { background: white; }
+.read:hover svg { transform: translateX(3px); }
+.demo:hover svg { transform: translate(2px, -2px); }
+.demo:hover { text-decoration: underline; }
+@container (max-width: 20rem) {
+  .summary .actions { gap: .375rem 1rem; margin-top: 1.25rem; }
+  .summary .read { padding-inline: .875rem; gap: .5rem; }
+}
+.note { color: #ffffffb8; font-size: .875rem; margin-top: 1.25rem; }
+.cover { object-fit: cover; }
+.monogram {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 0;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 3rem;
+  color: var(--ink);
+  background:
+    linear-gradient(115deg, transparent 57%, #0002 57% 69%, #0004 69% 81%, #0006 81%),
+    color-mix(in srgb, var(--accent) 50%, var(--black));
+}
+
+/* A compact, filterable index gives all projects an equally accessible way in. */
+.explorer { margin-top: clamp(3rem, 6vw, 6rem); scroll-margin-top: 1.5rem; }
+.controls {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line);
+  gap: 1.25rem 2rem;
+}
+.results { display: flex; align-items: flex-start; gap: .625rem; }
+.results h3 { font-size: clamp(1.625rem, 2.5vw, 2.5rem); }
+.results span { font: .875rem/1.3 var(--mono); color: var(--red); }
+.fields {
+  display: grid;
+  gap: .75rem;
+  width: 100%;
+}
+.field { position: relative; min-width: 0; }
+.field svg {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+.field svg:first-child { left: 1rem; }
+.field svg:last-child { right: 1rem; }
+.field input,
+.field select {
+  width: 100%;
+  height: 3rem;
+  border-radius: var(--radius);
+  border: 1px solid #ffffff50;
+  background: var(--bg);
+}
+.field input { padding: 0 .875rem 0 2.75rem; }
+.field select { cursor: pointer; padding: 0 2.5rem 0 1rem; appearance: none; text-overflow: ellipsis; }
+.field input:hover, .field select:hover { border-color: var(--muted); }
+.field input::placeholder { opacity: 1; color: var(--muted); }
+.row {
+  display: grid;
+  grid-template-columns: clamp(3.5rem, 15vw, 13.75rem) minmax(0, 1fr) auto;
+  position: relative;
+  align-items: center;
+  gap: .5rem clamp(.75rem, 2.5vw, 2.5rem);
+  padding-block: clamp(1.25rem, 2.5vw, 2.5rem);
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.thumbnail {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: calc(var(--radius) * .75);
+}
+.thumbnail .monogram { font-size: clamp(1.25rem, 3vw, 3rem); }
+.thumbnail .cover { transition: transform var(--slow) var(--ease); }
+.name h4 { font-size: clamp(1.1875rem, 2.2vw, 2.125rem); }
+.name button { text-align: left; letter-spacing: inherit; line-height: inherit; }
+.name button::after { content: ""; position: absolute; inset: 0; }
+.name p, .rowTech { font-size: .875rem; color: var(--muted); }
+.name p { margin-top: .5rem; }
+.rowTech { grid-column: 2; font-family: var(--mono); font-size: .8125rem; }
+/* The row button stays clickable through the arrow, even when hover transforms it. */
+.arrow { grid-column: -2; grid-row: 1; pointer-events: none; }
+.row:is(:hover, :focus-within) .arrow {
+  color: color-mix(in srgb, var(--accent) 70%, white);
+  transform: translate(3px, -3px);
+}
+.empty {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  padding-block: 2rem;
+}
+
+/* Native case study viewer */
+.dialog {
+  --pad: clamp(1.125rem, 5vw, 3.5rem);
+  inset: 0;
+  margin: auto;
+  width: min(100%, 60rem);
+  max-width: none;
+  max-height: 100dvh;
+  padding: 0;
+  border: 0;
+  background: #101013;
+  box-shadow: var(--shadow);
+  scroll-padding-top: 5rem;
+  overflow-wrap: anywhere;
+}
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #101013;
+  padding: max(.5rem, env(safe-area-inset-top)) var(--pad) .5rem;
+  border-bottom: 1px solid var(--line);
+  font-size: .9375rem;
+}
+.bar button, .slideControls :is(a, button) {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius);
+}
+.bar button:hover, .slideControls :is(a, button):hover { background: var(--line); color: white; }
+.content { padding: clamp(2rem, 5vw, 3rem) var(--pad) max(3.5rem, env(safe-area-inset-bottom)); }
+.title { font-size: clamp(2rem, 5vw, 4rem); }
+.subtitle { font-size: clamp(1.0625rem, 2.2vw, 1.5rem); margin-top: .75rem; color: color-mix(in srgb, var(--accent) 50%, white); }
+.overview, .content section > p, .features { color: var(--muted); max-width: 68ch; margin-top: 1.125rem; }
+.art, .gallery { margin-block: 2rem; }
+.art, .picture {
+  position: relative;
+  background: var(--black);
+  aspect-ratio: 1.65;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+.art .cover, .picture img { object-fit: contain; }
+.gallery figcaption { margin-top: .75rem; font-size: .875rem; color: var(--muted); gap: .5rem; }
+.gallery figcaption p { flex: 1 1 18rem; }
+.slideControls { display: flex; align-items: center; color: var(--ink); font-variant-numeric: tabular-nums; }
+.slideControls span { padding-inline: .5rem; }
+.facts > div, .rules > div, .schema > div {
+  padding-block: .875rem;
+  display: grid;
+  gap: .25rem 2rem;
+  border-top: 1px solid var(--line);
+}
+.facts dt, .rules dd, .schema dd { color: var(--muted); }
+.schema dt { display: flex; flex-wrap: wrap; gap: .25rem 1rem; color: color-mix(in srgb, var(--accent) 50%, white); }
+.schema code { font: .9375rem/1.5 var(--mono); overflow-wrap: anywhere; }
+.rules, .schema { margin-top: 1.5rem; }
+.rules dt { font-weight: 600; }
+.content section { margin-top: clamp(2rem, 4vw, 3rem); }
+.features { padding-left: 1.25rem; }
+.features li + li { margin-top: .5rem; }
+.features li::marker { color: color-mix(in srgb, var(--accent) 55%, white); }
+
+@media (min-width: 40rem) {
+  .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .thumbnail { aspect-ratio: 1.65; }
+  .dialog { width: min(92vw, 60rem); max-height: 90dvh; border-radius: var(--radius); }
+  .gallery figcaption p { order: -1; }
+  .facts > div, .rules > div { grid-template-columns: 8.5rem minmax(0, 1fr); }
+}
+@media (min-width: 64rem) {
+  .feature {
+    grid-template-columns: 43% 57%;
+    background:
+      radial-gradient(ellipse 65% 120% at 82% 32%, color-mix(in srgb, var(--accent) 65%, transparent), transparent 95%),
+      color-mix(in srgb, var(--accent) 15%, var(--black));
+  }
+  .summary { grid-area: 1 / 1; padding: clamp(2.5rem, 5vw, 5rem) 1rem clamp(2.5rem, 5vw, 5rem) clamp(2.25rem, 4vw, 4rem); }
+  .stage { width: 96%; margin-inline: 0; }
+  .fields { width: min(55%, 34rem); }
+  .row { grid-template-columns: min(15vw, 13.75rem) minmax(0, 1fr) 26% auto; }
+  .rowTech { grid-column: 3; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .feature:hover .monitor { transform: rotateY(-4deg) rotateZ(-1deg) translateY(-1%); }
+  .feature:hover .phone { transform: rotateY(-3deg) rotateZ(2deg) translateY(-3%); }
+  .row:hover .cover { transform: scale(1.035); }
+}

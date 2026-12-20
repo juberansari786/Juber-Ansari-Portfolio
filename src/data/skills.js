@@ -1,0 +1,48 @@
+// ADD NEW SKILL HERE. Add a string to an existing list or copy a whole group.
+export const skills = [
+  { title:'Programming', items:['Java','Python','C','JavaScript (Basic)'],
+    note:'I use Python for application logic and C to practise working with data structures.' },
+  { title:'Web technologies', items:['HTML','CSS','React.js','Flask','Chart.js (Basic)'],
+    note:'I’ve used React to build a video player and Flask to connect kitchen records to a reporting dashboard.' },
+  { title:'Databases', items:['SQLite','SQL','Relational database fundamentals'],
+    note:'In WasteLens, recipes connect menu items to ingredients, so an order can update stock.' },
+  { title:'Developer tools', items:['Git','GitHub','VS Code','Vercel'],
+    note:'I use version control to keep track of changes and Vercel to share work people can try.' },
+  { title:'Computer science', items:['Data structures and algorithms','Object-oriented programming','Problem solving','Programming fundamentals'],
+    note:'I’m interested in how the choice of data structure shapes the way a program works.' },
+  { title:'Software development', items:['Full-stack web development','Responsive web design','Component-based UI development'],
+    note:'I build interfaces from reusable components and test how they behave on different screens.' },
+  { title:'Artificial intelligence', items:['Artificial intelligence fundamentals','Applied AI','Rule-based decision systems'],
+    note:'I’m interested in explainable recommendations, such as when to adjust portion sizes based on waste logs.' },
+]
+
+// Optional notes appear when a visitor focuses or taps a technology.
+// Keep the key identical to the item above. New items also work without a note.
+export const contexts = {
+  Java: 'I use Java to explore how classes and objects can separate data from the operations that change it.',
+  Python: 'Python handles the logic behind WasteLens, including the checks for expiry risk and changes in demand.',
+  C: 'My RCPL training focused on implementing data structures in C.',
+  'JavaScript (Basic)': 'In WasteLens, JavaScript connects the dashboard controls to charts and reports.',
+  HTML: 'The restaurant dashboard brings orders, inventory forms and daily reports together in the browser.',
+  CSS: 'WasteLens has separate light and dark themes and layouts for different screen sizes.',
+  'React.js': 'The streaming project separates the video player from the controls for changing the source link.',
+  Flask: 'In WasteLens, Flask connects the web interface to SQLite and the rules that generate recommendations.',
+  'Chart.js (Basic)': 'The dashboard charts compare losses from expired ingredients, over-preparation and plate waste.',
+  SQLite: 'Eight tables store the kitchen’s ingredient, menu, recipe, order and reporting data.',
+  SQL: 'A query can connect an order to its menu items and the quantities needed for each recipe.',
+  'Relational database fundamentals': 'The recipes table connects an ingredient to every menu item that uses it.',
+  Git: 'I used Git during the Lenovo LEAP programme to track changes while collaborating on code.',
+  GitHub: 'The WasteLens AI repository is public. You can open the source from the case study.',
+  'VS Code': 'I use VS Code to edit and navigate project files.',
+  Vercel: 'The WasteLens demo runs on Vercel and uses demonstration data.',
+  'Data structures and algorithms': 'My training in C led me to look at how data structures affect the cost of searching and updating records.',
+  'Object-oriented programming': 'I’m interested in how classes can describe responsibilities in a larger application.',
+  'Problem solving': 'For WasteLens, the challenge was working back from a completed order to the raw ingredients it consumed.',
+  'Programming fundamentals': 'Checks, loops and functions make the rules behind an expiry warning easy to follow.',
+  'Full-stack web development': 'WasteLens combines a browser dashboard with a Flask application and SQLite storage.',
+  'Responsive web design': 'The streaming project adapts its playback interface to phones and larger screens.',
+  'Component-based UI development': 'The video player uses reusable React components and shared playback state.',
+  'Artificial intelligence fundamentals': 'The IBM SkillsBuild programme explored connections between artificial intelligence and sustainability.',
+  'Applied AI': 'I explored how kitchen waste records can guide decisions about how much food to prepare.',
+  'Rule-based decision systems': 'WasteLens flags usable stock that expires within two days so a kitchen can prioritise it.',
+}

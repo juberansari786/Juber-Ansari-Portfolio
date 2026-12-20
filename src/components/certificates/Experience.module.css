@@ -1,0 +1,152 @@
+.timeline {
+  --axis: 0.375rem;
+  --indent: clamp(1.75rem, 5vw, 4rem);
+  --offset: 0.7rem;
+  margin: clamp(2.5rem, 5vw, 5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  padding-left: calc(var(--axis) + var(--indent));
+}
+
+.entry:not(:last-child) {
+  padding-bottom: clamp(3rem, 6vw, 6rem);
+}
+
+.entry::before {
+  content: "";
+  position: absolute;
+  top: var(--offset);
+  left: var(--axis);
+  z-index: 1;
+  width: 0.625rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--red);
+  box-shadow: 0 0 0 0.375rem var(--bg), 0 0 0 0.4375rem var(--line);
+}
+
+.track {
+  position: absolute;
+  top: var(--offset);
+  left: var(--axis);
+  height: 100%;
+  width: 1px;
+  background: var(--line);
+}
+
+.track span {
+  display: block;
+  height: 100%;
+  transform-origin: top;
+  background: linear-gradient(var(--red), #9a172c 70%, var(--red));
+  box-shadow: 0 0 0.625rem color-mix(in srgb, var(--red) 50%, transparent);
+}
+
+.date,
+.role {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  line-height: 1.5;
+  font-size: clamp(0.9375rem, 1.4vw, 1.25rem);
+  font-weight: 500;
+}
+
+.date p + p {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.875rem;
+}
+
+.role h3 {
+  max-width: 28ch;
+  font-family: var(--display);
+  font-size: clamp(1.625rem, 3vw, 2.75rem);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.program {
+  margin-top: 1.25rem;
+  font-size: clamp(1rem, 1.35vw, 1.1875rem);
+  font-weight: 550;
+  line-height: 1.4;
+}
+
+.partners,
+.summary {
+  color: var(--muted);
+  line-height: 1.65;
+  max-width: 63ch;
+  text-wrap: pretty;
+}
+
+.partners {
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+}
+
+.summary {
+  margin-top: 1rem;
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+}
+
+.view {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-top: 0.75rem;
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink);
+  touch-action: manipulation;
+  transition: color 180ms var(--ease);
+}
+
+.view svg,
+.view:is(:focus-visible, :hover) {
+  color: var(--red);
+}
+
+@media (min-width: 48rem) {
+  .timeline {
+    --axis: 29%;
+    --offset: clamp(0.9375rem, 1.75vw, 1.5rem);
+  }
+
+  .entry {
+    grid-template-columns: var(--axis) minmax(0, 1fr);
+    gap: 0;
+    padding-left: 0;
+  }
+
+  .date {
+    display: block;
+    padding-right: 1.5rem;
+    padding-top: calc(var(--offset) - 0.75em);
+  }
+
+  .date p + p {
+    margin-top: 0.375rem;
+  }
+
+  .role {
+    padding-left: var(--indent);
+  }
+}

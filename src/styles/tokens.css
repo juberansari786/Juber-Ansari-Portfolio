@@ -1,0 +1,38 @@
+:root {
+  color-scheme: dark;
+  --bg: #09090b;
+  --black: #050507;
+  --surface: #141417;
+  --wine: #350b13;
+  --ink: #f5f5f5;
+  --muted: #b6b5be;
+  --quiet: #9998a2;
+  --red: #ff5266;
+  --action: #d1203a;
+  --line: #ffffff25;
+  --display: var(--space), sans-serif;
+  --body: var(--inter), sans-serif;
+  --mono: var(--jetbrains), monospace;
+  --gutter: max(6vw, env(safe-area-inset-left), env(safe-area-inset-right));
+  --max: 90rem;
+  --section: clamp(4.25rem, 8vw, 8rem);
+  --gap: clamp(1.5rem, 4vw, 4rem);
+  --nav: clamp(4.25rem, 6.8vw, 6rem);
+  --radius: 0.5rem;
+  --shadow: 0 24px 70px #0007;
+  --ease: cubic-bezier(.2,.72,.2,1);
+  --fast: 200ms;
+  --slow: 760ms;
+  --header-layer: 20;
+}
+:root {
+  --dock-edge:calc(.98rem + env(safe-area-inset-bottom));
+  --dock-height:3.55rem;
+  --dock-space:calc(var(--dock-height) + var(--dock-edge) + 1.25rem);
+}
+@media(max-height:30rem) {
+  :root { --dock-height:3rem; --dock-edge:calc(.6rem + env(safe-area-inset-bottom)) }
+}
+@media(min-width:70rem) and (min-height:30rem) {
+  :root { --dock-space:0px; --gutter:max(6.75rem,6vw,env(safe-area-inset-right)) }
+}

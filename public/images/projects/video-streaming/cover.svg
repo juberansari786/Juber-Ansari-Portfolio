@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480">
+  <title>Playback</title>
+  <defs>
+    <linearGradient id="base" x1="0" x2="1" y1=".7" y2=".1">
+      <stop stop-color="#19060b"/>
+      <stop offset=".52" stop-color="#5c091a"/>
+      <stop offset="1" stop-color="#130409"/>
+    </linearGradient>
+    <linearGradient id="edge" x1=".9" x2=".05" y1=".25" y2=".95">
+      <stop stop-color="#ff7181"/>
+      <stop offset=".4" stop-color="#fa193a"/>
+      <stop offset=".68" stop-color="#990726"/>
+      <stop offset="1" stop-color="#ee2e39"/>
+    </linearGradient>
+    <linearGradient id="metal" x1=".1" y1=".65" x2=".82" y2=".25">
+      <stop stop-color="#8d0921"/>
+      <stop offset=".56" stop-color="#fd1836"/>
+      <stop offset="1" stop-color="#ffb5b0"/>
+    </linearGradient>
+    <path id="frame" d="M276 88 540 240 276 392Z" stroke="url(#edge)" stroke-width="3" stroke-linejoin="round" fill="none"/>
+    <g id="frames">
+      <use href="#frame"/>
+      <use href="#frame" x="18"/>
+      <use href="#frame" x="36"/>
+      <use href="#frame" x="54"/>
+      <use href="#frame" x="72"/>
+      <use href="#frame" x="90"/>
+    </g>
+  </defs>
+  <path fill="url(#base)" d="M0 0h800v480H0z"/>
+  <g transform="translate(-100 0) skewX(-9)">
+    <use href="#frames" x="-138" opacity=".25"/>
+    <use href="#frames" x="-30" opacity=".6"/>
+    <use href="#frames" x="78"/>
+    <path d="M444 88 708 240 444 392Z" fill="#240714"/>
+    <path d="M444 88 708 240 444 194Z" fill="url(#metal)"/>
+    <path d="M444 194 708 240 444 392 562 258Z" fill="url(#edge)"/>
+    <path d="M444 194 562 258 444 392Z" fill="#71041e"/>
+    <use href="#frame" x="168"/>
+  </g>
+</svg>

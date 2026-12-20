@@ -1,0 +1,50 @@
+.opportunities,.layout { display:grid; gap:var(--gap); align-items:center }
+.opportunities h2 { font-size:clamp(2.1rem,3.5vw,3.8rem) }
+.opportunities p { margin-top:.8rem; color:var(--muted); max-width:57ch }
+.resume { padding:1.5rem 0 1rem; border-block:1px solid var(--line) }
+.resume h3,.resume>div,.resume a,.send a { display:flex; align-items:center; gap:.65rem }
+.resume h3 { font-size:1.4rem }
+.resume h3 svg { color:var(--red) }
+.resume h3 span { margin-left:auto; font:.88rem var(--mono); color:var(--muted) }
+.resume>div { flex-wrap:wrap; gap:.25rem 1.4rem; margin-top:.8rem }
+.resume a,.send a { font-size:.93rem; min-height:44px }
+.resume a:hover,.send a:hover,.email:hover { color:var(--red) }
+.contact { background:#0e0d1066; position:relative; isolation:isolate; overflow:clip }
+.light { position:absolute; inset:0; pointer-events:none; z-index:-1; background:radial-gradient(ellipse 55% 75% at 28% 55%,#5f111d99,transparent) }
+.photo { overflow:hidden; aspect-ratio:1/1; mask-image:linear-gradient(90deg,transparent,#000 19%,#000 82%,transparent),linear-gradient(transparent,#000 12%,#000 78%,transparent); mask-composite:intersect }
+.photo img { width:100%; height:100%; object-fit:cover; object-position:58% 23% }
+.text h2 { font-size:clamp(2rem,9.6vw,4.8rem) }
+.text h2 span { color:var(--red) }
+.text p { margin:1rem 0 .6rem; font-size:clamp(1rem,1.18vw,1.18rem); color:var(--muted); max-width:53ch }
+.email { display:inline-block; min-height:44px; padding:.45rem 0; font-weight:550; overflow-wrap:anywhere }
+.text :global(.social-links) { color:var(--muted) }
+.layout>* { min-width:0 }
+.form { display:grid; gap:1rem 1.2rem; min-width:0 }
+.form>div { min-width:0 }
+.form label { display:block; font-size:.9rem; font-weight:500; margin-bottom:.42rem }
+.form :is(select,input,textarea) { display:block; padding:.7rem .9rem; background:#101013; color:var(--ink); width:100%; min-height:3rem; border:1px solid #66646e; border-radius:var(--radius); font-size:1rem }
+.form textarea { resize:vertical; min-height:7rem }
+.form :is(select,input,textarea):focus-visible { outline:2px solid var(--red); outline-offset:1px }
+.form [aria-invalid=true] { border-color:var(--red) }
+.form small,.feedback:is([data-state=failure],[data-state=invalid]) { color:#ff97a4 }
+.form small { display:block; margin-top:.35rem }
+.form .send { display:flex; gap:.6rem 1.35rem; align-items:center; flex-wrap:wrap; margin-top:.3rem }
+.send a { color:var(--muted) }
+.wide,.send,.feedback { grid-column:1/-1 }
+.feedback { min-height:1.5rem; font-size:.92rem }
+.feedback[data-state=sent] { color:#82e8ad }
+.spinner { animation:spin .95s linear infinite }
+@keyframes spin { to { transform:rotate(360deg) } }
+@media(min-width:37.5rem) {
+  .layout { grid-template-columns:38% minmax(0,1fr) }
+  .form { grid-template-columns:repeat(2,minmax(0,1fr)); grid-column:1/-1 }
+  .photo { aspect-ratio:3/4 }
+  .text h2 { font-size:clamp(2.1rem,4.85vw,4.75rem) }
+}
+@media(min-width:60rem) {
+  .opportunities { grid-template-columns:1fr 39%; gap:7% }
+  .layout { row-gap:2rem; column-gap:7% }
+  .photo { grid-row:1/span 2; aspect-ratio:auto; height:100%; max-height:47rem }
+  .photo img { object-position:55% center }
+  .form { grid-column:2 }
+}

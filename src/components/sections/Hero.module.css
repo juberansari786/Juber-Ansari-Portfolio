@@ -1,0 +1,119 @@
+.hero {
+  --size:clamp(24rem,112vw,38rem);
+  --off:2rem;
+  background:radial-gradient(ellipse 80% 60% at 52% 25%,#520f1799,transparent);
+  position:relative;
+  isolation:isolate;
+  overflow:clip;
+}
+.art {
+  position:absolute; width:var(--size); height:var(--size); top:var(--off); left:50%;
+  margin-left:calc(var(--size) / -2); pointer-events:none; z-index:-2;
+  mask-image:linear-gradient(black 54%,transparent 88%);
+}
+.art>img { position:absolute; top:2%; width:96%; left:2%; height:auto;
+  mask-image:linear-gradient(90deg,transparent,#000 27%,#000 73%,transparent),linear-gradient(transparent,#000 18%);
+  mask-composite:intersect }
+.interior { position:relative; display:flex; flex-direction:column; padding-top:calc(var(--size) * .73); padding-bottom:1.25rem }
+.copy { min-width:0 }
+.status { display:inline-flex; gap:.65rem; align-items:center; font-size:.83rem; font-weight:500; color:#f0e9eb; min-height:44px }
+.status:hover,.connect>a:hover,.foot a:hover { color:var(--red) }
+.status i { width:8px; height:8px; background:#58e29c; box-shadow:0 0 0 4px #58e29c1a; border-radius:50%; margin-left:4px }
+.copy h1 { font:650 clamp(2.75rem,13.25vw,5.4rem)/1.03 var(--display); letter-spacing:-.06em; margin:.35rem 0 .9rem -.04em }
+.copy h1 span { color:#f32946 }
+.headline { font:500 clamp(1rem,4.7vw,1.85rem)/1.25 var(--display); letter-spacing:-.035em; color:#eee9ea }
+.headline strong { font-weight:inherit; color:var(--red) }
+.role { color:#c2bdc2; font-size:clamp(.85rem,3.6vw,1.05rem); line-height:1.7; margin:1.1rem 0 1.6rem }
+.actions { display:flex; flex-wrap:wrap; gap:.7rem }
+.actions a { font-size:clamp(.8rem,3.25vw,.96rem); padding-inline:.8rem; gap:.45rem; min-height:3rem; flex:auto }
+.actions a svg { width:1.02rem }
+.connect { display:flex; align-items:center; gap:1.25rem; margin-top:1.2rem; color:#dedde1 }
+.connect>a { position:relative; display:flex; align-items:center; gap:.4rem; min-height:44px; font-size:.9rem; font-weight:500 }
+.connect>a::before { content:""; width:1px; height:18px; background:#ffffff40; margin-right:.8rem }
+.foot { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; font:400 .78rem/1.3 var(--body); color:#bfb9bf; gap:.5rem; margin-top:1.25rem }
+.foot a,.foot span { display:flex; align-items:center; gap:.55rem }
+.foot a { min-height:44px }
+.foot a span { border:1px solid #ffffff4a; border-radius:50%; width:32px; height:32px; justify-content:center; color:white }
+.foot .brand { display:none }
+.foot svg { flex-shrink:0 }
+@media(max-width:359px) { .actions a { width:100% } .foot { justify-content:center } .foot a { display:none } }
+@media(min-width:32rem) { .actions a { flex:none; padding-inline:1.35rem; gap:.75rem; min-height:3.35rem } }
+@media(min-width:48rem){
+  .hero {
+    --size:min(81vw,clamp(44rem,100svh,69rem));
+    --off:0px;
+    background:radial-gradient(ellipse 59% 85% at 79% 46%,#73111fbb 0,#2c091077 51%,transparent 92%)
+  }
+  .interior { min-height:clamp(42rem,100svh,69rem); padding-block:var(--nav) 0; justify-content:center }
+  .copy { margin-block:3rem calc(var(--nav) + 3rem); width:60% }
+  .copy h1 { font-size:min(8.65vw,8.9rem); margin:.6rem 0 1.1rem -.048em }
+  .headline { font-size:clamp(1.35rem,2.45vw,2.65rem) }
+  .status { font-size:.9rem }
+  .role { font-size:clamp(.94rem,1.27vw,1.22rem); margin-block:1.5rem 2.25rem }
+  .actions { gap:1rem }
+  .actions a { font-size:.935rem; padding-inline:1.3rem }
+  .actions a svg { width:1.1rem }
+  .connect { margin-top:2.2rem; gap:1.6rem }
+  .connect>a::before { margin-right:1rem }
+  .art { left:calc(50% + min(24vw,25rem)); top:calc(50% - var(--size) / 2); mask-image:linear-gradient(black 77%,transparent 100%),linear-gradient(90deg,transparent,#000 20%,#000 90%,transparent); mask-composite:intersect }
+  .hero::after { content:''; position:absolute; inset:0; pointer-events:none; z-index:-1; background:linear-gradient(90deg,#05050720 0%,#050507a0 33%,transparent 57%),linear-gradient(0deg,var(--bg),transparent 19%) }
+  .foot { position:absolute; inset:auto 0 clamp(1rem,4vh,3rem); font-size:.9rem; margin:0 }
+  .foot a,.foot span { gap:.8rem }
+  .foot a span { width:40px; height:40px }
+  .foot .brand { display:flex; font:400 .76rem/1.4 var(--mono); text-transform:uppercase; letter-spacing:.18em; position:absolute; left:50%; transform:translateX(-50%) }
+  .foot .brand::before,.foot .brand::after { content:''; width:clamp(1.5rem,4vw,5rem); height:1px; background:#ffffff42 }
+}
+@media(min-width:48rem) and (max-width:63.99rem){
+  .interior { min-height:min(48rem,95svh) }
+  .copy { width:58%; margin-block:2rem 7rem }
+  .actions a { font-size:.85rem; padding:.8rem 1rem }
+  .art { left:77% }
+  .hero::after { background:linear-gradient(90deg,#05050740 5%,#050507ad 47%,transparent 65%),linear-gradient(0deg,var(--bg),transparent 19%) }
+  .foot .brand { font-size:.68rem }
+}
+@media(min-width:80rem){
+  .actions a { min-height:3.6rem; padding-inline:1.55rem; font-size:1rem }
+  .status,.connect>a { font-size:.965rem }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .art { animation:unfold .72s var(--ease) }
+  .copy>* { animation:lift .68s var(--ease) backwards }
+  .copy h1 { animation-delay:60ms }
+  .headline { animation-delay:115ms }
+  .role { animation-delay:165ms }
+  .actions,.connect { animation-delay:205ms }
+  @keyframes lift { from { opacity:.16; transform:translateY(15px) } }
+  @keyframes unfold { from { clip-path:inset(0 0 0 55%); opacity:.45 } to { clip-path:inset(0); opacity:1 } }
+}
+@media(min-width:48rem) and (max-width:69.999rem) {
+  .interior { padding-bottom:var(--dock-space) }
+  .foot { bottom:var(--dock-space) }
+}
+@media(min-width:70rem) and (min-height:30rem) {
+  .hero { --size:min(65vw,clamp(44rem,100svh,69rem)) }
+  .art { left:calc(50% + min(21.5vw,25rem)) }
+}
+@media(max-width:47.999rem) {
+  .hero { min-height:100svh }
+  .interior { padding-bottom:var(--dock-space) }
+}
+@media(max-width:359px) and (max-height:42rem) and (orientation:portrait) {
+  .hero { --size:100vw; --off:1.8rem }
+  .interior { padding-top:12.2rem }
+  .copy h1 { margin-block:0 .45rem }
+  .role { margin-block:.55rem .85rem; line-height:1.45; font-size:.8rem }
+  .connect { margin-top:.4rem }
+  .actions { gap:.4rem }
+  .actions a { width:auto; font-size:.76rem; padding-inline:.4rem; gap:.3rem }
+}
+
+@media(min-width:360px) and (max-width:389px) and (orientation:portrait) {
+  .actions a { padding-inline:.5rem; font-size:.78rem; gap:.35rem }
+  .connect { margin-top:.85rem }
+  .foot { margin-top:clamp(.45rem,calc(100svh - 46rem),1.25rem) }
+}
+@media(min-width:360px) and (max-width:389px) and (max-height:47rem) and (orientation:portrait) {
+  .interior { padding-top:calc(var(--size) * .68) }
+  .role { margin-block:.8rem 1rem }
+  .copy h1 { margin-block:0 .65rem }
+}

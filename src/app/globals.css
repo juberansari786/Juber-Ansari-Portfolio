@@ -1,0 +1,56 @@
+@import '../styles/tokens.css';
+
+*, *::before, *::after { box-sizing: border-box }
+html { scrollbar-color:#6e666a var(--bg); scroll-padding-block:env(safe-area-inset-top) var(--dock-space) }
+body { isolation:isolate }
+.network { position:fixed; inset:0; overflow:hidden; z-index:-1; pointer-events:none; background:radial-gradient(ellipse at 86% 30%,#350b1366,transparent 60%),var(--bg) }
+.network canvas { pointer-events:none!important; opacity:.43; mask-image:linear-gradient(115deg,#000 0%,#0006 37%,#0009 64%,#000); animation:net-in .85s var(--ease) }
+@keyframes net-in { from { opacity:0 } }
+@media(max-width:47.99rem) { .network canvas { opacity:.30 } }
+body { background:var(--bg); color:var(--ink); margin:0; font: 400 1rem/1.65 var(--body); -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:#ff526631 }
+@media (scripting:none) { form[method=dialog] button[type=submit] { display:none } }
+body:has(dialog[open]) { overflow:hidden }
+::selection { color:#fff; background:#af1730 }
+:focus-visible { outline: 3px solid #ff8292; outline-offset:4px }
+dialog { color:inherit; background:var(--bg); overscroll-behavior:contain }
+dialog::backdrop { background: #040405dc }
+h1,h2,h3,h4,p,dl,dd,figure,ul,ol { margin:0 }
+h1,h2,h3,h4 { font-family:var(--display); line-height:1.12; text-wrap:balance; letter-spacing:-.035em; font-weight:600 }
+h3 { font-size:clamp(1.4rem,2.4vw,2.25rem) }
+p { text-wrap:pretty }
+a { color:inherit; text-decoration:none; text-underline-offset:.24em }
+a,button,summary { touch-action:manipulation; cursor:pointer; transition:color var(--fast), background-color var(--fast), border-color var(--fast), transform var(--fast) var(--ease) }
+button,input,textarea,select { font:inherit; color:inherit; caret-color:var(--red) }
+button { padding:0; border:0; background:none }
+button:disabled { cursor:default; opacity:.6 }
+img,svg { display:block; max-width:100% }
+svg { flex:none }
+img { height:auto }
+.wrap { width:min(calc(100% - 2 * var(--gutter)),var(--max)); margin-inline:auto }
+.section { padding-block:var(--section) }
+.display { font:600 clamp(2.5rem,5.5vw,5.5rem)/1.06 var(--display); letter-spacing:-.04em }
+.eyebrow { font:400 .78rem/1.5 var(--mono); color:var(--red); text-transform:uppercase; letter-spacing:.09em }
+.btn { display:inline-flex; gap:.8rem; align-items:center; justify-content:center; min-height:3.25rem; padding:.75rem 1.35rem; border:1px solid #ffffff54; border-radius:var(--radius); font:550 .95rem/1.35 var(--body); color:#fff }
+.btn.primary { background:var(--action); border-color:transparent }
+.btn svg { width:1.15rem; height:1.15rem; transition:transform .35s var(--ease) }
+.btn:not(:disabled):hover { border-color:#fff; background-color:#ffffff0c }
+.btn.primary:not(:disabled):hover { background-color:#db2641; border-color:transparent }
+.btn:hover svg { transform:translateX(2px) }
+.btn:active { transform:scale(.98) }
+.sr-only,.skip:not(:focus) { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.skip:focus { position:fixed; inset:10px auto auto 10px; background:white; color:black; padding:.75rem; z-index:100 }
+.error-page { min-height:100svh; display:grid; place-content:center; gap:2rem; justify-items:start }
+@media(prefers-reduced-motion:no-preference) {
+  html { scroll-behavior:smooth }
+  dialog[open] { animation:open-dialog .26s var(--ease) }
+  @keyframes open-dialog { from { opacity:0; transform:translateY(8px) } }
+}
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after { scroll-behavior:auto!important; animation:none!important; transition:none!important }
+}
+.social-icons,.social-links { display:flex; align-items:center; flex-wrap:wrap }
+.social-icons { margin-inline:-.65rem; gap:.3rem }
+.social-links { gap:.25rem 1.4rem; font-size:.92rem }
+.social-icons a,.social-links a { display:flex; min-height:44px; align-items:center; justify-content:center; gap:.25rem }
+.social-icons a { min-width:44px }
+.social-icons a:hover,.social-links a:hover { color:var(--red) }

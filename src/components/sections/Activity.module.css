@@ -1,0 +1,19 @@
+.activity { background:linear-gradient(118deg,#171719aa,#0e0e1066 60%); padding-block:calc(var(--section)*.72) }
+.layout { display:grid; gap:2rem; align-items:start }
+.layout h2 { font-size:clamp(2.35rem,4.6vw,4.2rem) }
+.profile { display:grid; align-items:center; grid-template-columns:auto 1fr auto; gap:1rem; padding-block:1.2rem }
+.profile>svg:first-child { width:1.7rem; height:1.7rem }
+.profile>svg:last-child { transition:transform .3s var(--ease) }
+.profile:hover svg:last-child { transform:translate(3px,-3px) }
+.profile h3 { font-size:1.42rem; margin-bottom:.25rem }
+.record { border-bottom:1px solid var(--line) }
+.record:first-child { border-top:1px solid var(--line) }
+.record span,.activitySlot p { color:var(--muted); font-size:.94rem; line-height:1.4 }
+.activitySlot { margin:-.4rem 0 .5rem 2.7rem; min-height:4.5rem }
+.activitySlot a { display:flex; align-items:center; gap:.65rem; min-height:48px; overflow-wrap:anywhere }
+.activitySlot a b { font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.activitySlot summary { min-height:44px; padding:.55rem 0; color:var(--muted) }
+.activitySlot summary:hover,.activitySlot a:hover,.profile:hover { color:var(--red) }
+@media(min-width:48rem){
+  .layout { grid-template-columns:35% 1fr; gap:7% }
+}

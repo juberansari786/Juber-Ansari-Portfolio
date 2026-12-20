@@ -1,0 +1,24 @@
+.journey { display:grid; align-items:start; gap:var(--gap) }
+.heading p { margin-top:1.4rem; max-width:32ch; color:var(--muted); font-size:1.125rem }
+.journey ol { padding:0; list-style:none }
+.timeline { position:relative }
+.line { position:absolute; left:5px; width:1px; background:var(--line); top:.76rem; bottom:.6rem }
+.line div { background:linear-gradient(var(--red) 82%,var(--line)); height:100%; transform-origin:top }
+.journey li { position:relative; padding:0 0 2.25rem 2rem; display:grid; gap:.38rem; overflow-wrap:anywhere }
+.journey li:last-child { padding-bottom:0 }
+.timeline li::before { content:""; position:absolute; top:.42rem; left:0; width:11px; height:11px; border-radius:50%; background:var(--red); box-shadow:0 0 0 5px var(--bg) }
+.timeline li:last-child::before { border:2px solid var(--quiet); background:var(--bg) }
+.journey li>span { font:400 .82rem/1.72 var(--mono); color:var(--red) }
+.timeline li:last-child span { color:var(--muted) }
+.journey h4 { font-size:clamp(1.2rem,1.65vw,1.65rem); letter-spacing:-.025em; line-height:1.26; font-weight:500 }
+.journey h4 svg { display:inline }
+.journey a:hover { color:var(--red) }
+.journey li p { color:var(--muted); line-height:1.6; margin-top:.35rem }
+.notice,.records { margin-top:2rem; padding-top:2rem; border-top:1px solid var(--line) }
+.records h3 { margin-bottom:1.5rem }
+.records li { padding-left:0 }
+@media(min-width:48rem) {
+  .journey { grid-template-columns: 35% 1fr; gap:7% }
+  .heading { position:sticky; top:calc(var(--nav) + 6vh) }
+  .journey li { padding-left:2.4rem }
+}
